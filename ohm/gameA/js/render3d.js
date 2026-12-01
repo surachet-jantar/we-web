@@ -31,9 +31,10 @@ function initRender(canvas){
 function resize(){
   if(!ren)return;
   const r=$('wrap').getBoundingClientRect(),hd=SET.hd,dpr=Math.min(window.devicePixelRatio||1,1.5);
-  const w=hd?Math.max(320,Math.round(r.width*dpr)):480,h=hd?Math.max(200,Math.round(r.height*dpr)):300;
+  const a=(r.width||320)/(r.height||200),w=hd?Math.max(320,Math.round(r.width*dpr)):Math.round(a>=1.6?300*a:480),h=hd?Math.max(200,Math.round(r.height*dpr)):Math.round(a>=1.6?300:480/a);
+  if(a>=1.6){HH=200;HW=Math.round(200*a)}else{HW=320;HH=Math.round(320/a)}
   ren.setPixelRatio(1);ren.setSize(w,h,false);cam.aspect=w/h;cam.fov=SET.fov;cam.updateProjectionMatrix();
-  const hc=$('h');hc.width=hd?w:640;hc.height=hd?h:400;
+  const hc=$('h');hc.width=hd?w:HW*2;hc.height=hd?h:HH*2;
   $('wrap').classList.toggle('retro',!hd);
 }
 function applyTheme(){

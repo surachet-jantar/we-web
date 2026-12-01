@@ -2,7 +2,8 @@
 const $=id=>document.getElementById(id);
 // ---------- constants, tuning tables, settings (shared by every other file) ----------
 let MW=32,MH=32;                    // current level size (set by loadLevel)
-const DT=1/60,WH=1.4,EYE=.75,HW=320,HH=200;
+const DT=1/60,WH=1.4,EYE=.75;
+let HW=320,HH=200;                  // HUD logical size: at least 320x200, grows to match the window shape (set by resize)
 
 // wall / prop characters: solid blocks of different height + texture. floor characters are walkable.
 //  # brick  % curtain  @ kitchen tile  & metal  $ neon  ! concrete  = table  B counter  A arcade cabinet  C crate

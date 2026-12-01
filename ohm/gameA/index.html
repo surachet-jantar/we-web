@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Five Nights Dead</title>
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
 <div id="wrap">
@@ -16,10 +16,10 @@
 
 <div id="tc" hidden>
   <div id="tj"><i id="tjk"></i></div>
-  <div class="tb sm" data-k="pause" style="right:2vmin;top:1vmin">&#9776;</div>
-  <div class="tb sm" data-k="chat" style="right:13vmin;top:1vmin">CHAT</div>
-  <div class="tb sm" data-k="map" style="right:24vmin;top:1vmin">MAP</div>
-  <div class="tb sm" data-k="cam" style="right:35vmin;top:1vmin">CAM</div>
+  <div class="tb sm" data-k="pause" style="right:2vmin;top:6vmin">&#9776;</div>
+  <div class="tb sm" data-k="chat" style="right:13vmin;top:6vmin">CHAT</div>
+  <div class="tb sm" data-k="map" style="right:24vmin;top:6vmin">MAP</div>
+  <div class="tb sm" data-k="cam" style="right:35vmin;top:6vmin">CAM</div>
   <div class="tb sm" data-k="fl" style="left:2vmin;top:30vmin">LIGHT</div>
   <div class="tb sm" data-k="nd" style="left:2vmin;top:42vmin">THROW</div>
   <div class="tb sm" data-k="heal" style="left:2vmin;top:54vmin">MED<br>HOLD</div>
@@ -42,8 +42,8 @@
       <button id="b-solo" class="big">PLAY SOLO <small>you + 3 bot survivors</small></button>
       <button id="b-host" class="big">CO-OP: CREATE LOBBY <small>get a 6-digit code to share</small></button>
       <button id="b-join" class="big">CO-OP: JOIN WITH CODE <small>enter your friend's 6 digits</small></button>
-      <button id="b-guide">HOW TO PLAY</button>
-      <button id="b-opts">OPTIONS</button>
+      <div class="row"><button id="b-guide">HOW TO PLAY</button><button id="b-opts">OPTIONS</button></div>
+      <div class="row"><button id="b-lang"></button><button id="b-full">⛶ FULLSCREEN</button></div>
     </div>
     <p class="foot">FNAF atmosphere · Left 4 Dead gameplay · Doom-style sprites</p>
   </section>
@@ -61,6 +61,7 @@
           <div id="l-code" class="code">······</div>
           <button id="b-copy">COPY CODE</button>
           <div id="l-slots-left" class="dim"></div>
+          <div class="dim">Friends on another network may go through a free public relay. Don't put private info in chat.</div>
         </div>
         <div class="panel"><b>Survivors</b><div id="l-slots"></div>
           <label class="dim">Your name <input id="l-name" maxlength="12"></label></div>
@@ -77,6 +78,7 @@
     <p>Ask the host for their 6-digit code.</p>
     <input id="j-code" class="code" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="off">
     <div id="j-msg" class="dim"></div>
+    <p class="dim">Free, no login. If a direct link fails, the game uses a free public relay (slower). Don't put private info in chat.</p>
     <div class="row"><button id="b-jback">◀ BACK</button><button id="b-jgo" class="go">JOIN ▶</button></div>
   </section>
 
@@ -84,6 +86,7 @@
   <section id="s-opts" class="scr" hidden>
     <h2>OPTIONS</h2>
     <div class="panel opts">
+      <label>Language <select id="o-lang"><option value="en">English</option><option value="th">ไทย</option></select></label>
       <label>Graphics <select id="o-hd"><option value="1">HD (sharp, native resolution)</option><option value="0">Retro (480×300 pixels)</option></select></label>
       <label>Field of view <input id="o-fov" type="range" min="60" max="105" step="1"><span id="o-fov-v"></span></label>
       <label>Brightness <input id="o-bright" type="range" min=".6" max="1.8" step=".05"></label>
@@ -111,31 +114,34 @@
     <div class="col">
       <button id="b-resume" class="big">RESUME</button>
       <button id="b-popts">OPTIONS</button>
+      <button id="b-pfull">⛶ FULLSCREEN</button>
       <button id="b-pguide">HOW TO PLAY</button>
       <button id="b-leave">LEAVE TO MAIN MENU</button>
     </div>
   </section>
 </div>
 
-<script src="vendor/three.min.js?v=4"></script>
-<script src="vendor/peerjs.min.js?v=4"></script>
-<script src="js/config.js?v=4"></script>
-<script src="js/levels.js?v=4"></script>
-<script src="js/world.js?v=4"></script>
-<script src="js/game.js?v=4"></script>
-<script src="js/player.js?v=4"></script>
-<script src="js/enemy.js?v=4"></script>
-<script src="js/sim.js?v=4"></script>
-<script src="js/art.js?v=4"></script>
-<script src="js/audio.js?v=4"></script>
-<script src="js/render3d.js?v=4"></script>
-<script src="js/fx.js?v=4"></script>
-<script src="js/minimap.js?v=4"></script>
-<script src="js/hud.js?v=4"></script>
-<script src="js/net.js?v=4"></script>
-<script src="js/chat.js?v=4"></script>
-<script src="js/touch.js?v=4"></script>
-<script src="js/main.js?v=4"></script>
-<script src="js/ui.js?v=4"></script>
+<script src="vendor/three.min.js?v=5"></script>
+<script src="vendor/peerjs.min.js?v=5"></script>
+<script src="js/config.js?v=5"></script>
+<script src="js/lang.js?v=5"></script>
+<script src="js/levels.js?v=5"></script>
+<script src="js/world.js?v=5"></script>
+<script src="js/game.js?v=5"></script>
+<script src="js/player.js?v=5"></script>
+<script src="js/enemy.js?v=5"></script>
+<script src="js/sim.js?v=5"></script>
+<script src="js/art.js?v=5"></script>
+<script src="js/audio.js?v=5"></script>
+<script src="js/render3d.js?v=5"></script>
+<script src="js/fx.js?v=5"></script>
+<script src="js/minimap.js?v=5"></script>
+<script src="js/hud.js?v=5"></script>
+<script src="js/relay.js?v=5"></script>
+<script src="js/net.js?v=5"></script>
+<script src="js/chat.js?v=5"></script>
+<script src="js/touch.js?v=5"></script>
+<script src="js/main.js?v=5"></script>
+<script src="js/ui.js?v=5"></script>
 </body>
 </html>

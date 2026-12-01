@@ -6,6 +6,7 @@ function goFull(){   // fullscreen + landscape where the browser allows it
   try{const d=document.documentElement,r=(d.requestFullscreen||d.webkitRequestFullscreen).call(d);r&&r.catch&&r.catch(()=>{});
     if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})}catch(e){}
 }
+function toggleFull(){if(document.fullscreenElement||document.webkitFullscreenElement)(document.exitFullscreen||document.webkitExitFullscreen).call(document);else goFull()}
 if(TOUCH){
   document.body.classList.add('touch');
   const tc=$('tc'),base=$('tj'),knob=$('tjk'),T={},R=55;

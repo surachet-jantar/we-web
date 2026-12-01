@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#000;overflow:hidden;font:14px/1.4 "Segoe UI",Roboto,sans-serif;color:#dde}
-#wrap{position:absolute;inset:0;margin:auto;width:min(100vw,160vh);aspect-ratio:8/5}
+#wrap{position:fixed;inset:0}   /* game fills the whole window */
 #wrap canvas{position:absolute;inset:0;width:100%;height:100%}
 #wrap.retro canvas{image-rendering:pixelated}
 #ui{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,rgba(0,0,0,.45),rgba(0,0,0,.88));overflow:auto}
@@ -79,3 +79,9 @@ body.touch #chat{top:6%;bottom:auto}
   .tag,.foot{display:none}
 }
 @media(max-height:520px){.lobby{grid-template-columns:1fr}.maps{grid-template-columns:repeat(4,1fr)}.card .t{display:none}}
+
+/* Thai: no letter spacing, a little more line height for vowels and tone marks */
+body.th,body.th *{letter-spacing:0!important;line-height:1.5}
+body.th .code{letter-spacing:12px!important}
+body.th h1{letter-spacing:6px!important;line-height:1}
+body.th .tb{line-height:1.2}

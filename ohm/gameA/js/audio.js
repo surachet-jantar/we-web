@@ -58,23 +58,41 @@ function heartbeat(dt,hp){   // faster when low
   if((beatT-=dt)<=0){beatT=.5+hp/80;tone(70,40,.1,'sine',.35);setTimeout(()=>tone(60,35,.12,'sine',.25),130)}
 }
 
-// ---------- music: music-box lullaby over a drone; heavier (thump + dissonant stabs) as danger rises, detuned when the power is out ----------
-const MEL=[0,-1,3,-1,7,-1,3,-1,5,-1,3,-1,2,-1,-1,-1,0,-1,3,-1,7,-1,10,-1,8,-1,7,-1,3,-1,-1,-1];   // semitones above A3
-let musT=0,musStep=0,musLvl=0;
+// ---------- music: synthesized rock (drums, bass, distorted power chords). Faster with double kick + lead as danger rises; detuned when the power is out ----------
+// riffs: 16th-note steps, semitones above low E, -1 = rest. Two bars each.
+const RIFF=[0,0,-1,0, 3,-1,0,0, -1,0,5,-1, 3,-1,2,-1,  0,0,-1,0, 7,-1,6,-1, 5,-1,3,-1, 0,-1,3,5];
+const LEAD=[12,-1,-1,15, -1,17,-1,-1, 19,-1,18,17, -1,15,-1,-1];
+let musT=0,musStep=0,musLvl=0,gtr=null;
 function setMusic(v){SET.music=v;if(mus)mus.gain.value=v}
-function mtone(f,t,dur,type,vol){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;
-  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(mus);o.start(t);o.stop(t+dur)}
+function guitarBus(){   // everything fed into gtr gets overdriven, then the fizz is filtered off like a speaker cab
+  gtr=AC.createGain();const ws=AC.createWaveShaper(),lp=AC.createBiquadFilter(),out=AC.createGain(),c=new Float32Array(1024);
+  for(let i=0;i<1024;i++)c[i]=Math.tanh((i/512-1)*6);
+  ws.curve=c;ws.oversample='2x';lp.type='lowpass';lp.frequency.value=2800;out.gain.value=.11;gtr.connect(ws);ws.connect(lp);lp.connect(out);out.connect(mus);
+}
+function mtone(f,t,dur,type,vol,dest,f1){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
+  if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(dest||mus);o.start(t);o.stop(t+dur)}
+function mnoise(t,dur,vol,type,freq){const n=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();n.buffer=noiseBuf;f.type=type;f.frequency.value=freq;
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);n.connect(f);f.connect(g);g.connect(mus);n.start(t,Math.random()*.5);n.stop(t+dur)}
 function music(dt,target,dark,active){   // call every frame
   if(!AC||AC.state!='running'||!active||SET.music<.01){musT=0;return}
+  if(!gtr)guitarBus();
   musLvl+=(target-musLvl)*Math.min(1,dt*.5);
-  const step=(.3-musLvl*.08)*(dark?1.6:1),det=dark?.94:1;
+  const step=60/(112+musLvl*48)/4*(dark?1.15:1),det=dark?.94:1;
   if(musT<AC.currentTime)musT=AC.currentTime+.05;
   while(musT<AC.currentTime+.25){
-    const s=musStep%32,n=MEL[s];
-    if(n>=0){const f=220*Math.pow(2,n/12)*det;mtone(f,musT,.9,'sine',.16);mtone(f*3,musT,.25,'sine',.05)}
-    if(s%8==0)mtone(55*det,musT,2.2,'sawtooth',.04+musLvl*.05);
-    if(musLvl>.25&&s%4==0)mtone(48,musT,.18,'sine',.3*musLvl);
-    if(musLvl>.5&&s%8==6)mtone(466+(musStep%3)*13,musT,.4,'sawtooth',.04*musLvl);
+    const s=musStep%16,r=musStep%32,t=musT,n=RIFF[r];
+    // drums: kick, snare on 2 and 4, hi-hat, crash every 4 bars
+    if(s==0||s==8||s==10||(musLvl>.5&&s%2==0&&s%8!=4))mtone(150,t,.13,'sine',.55,mus,45);
+    if(s%8==4){mnoise(t,.17,.4,'bandpass',1900);mtone(210,t,.09,'triangle',.22,mus,120)}
+    if(s%2==0||musLvl>.35)mnoise(t,s%4==2?.09:.035,.12,'highpass',7500);
+    if(musStep%64==0)mnoise(t,1.1,.18,'highpass',4500);
+    // rhythm guitar + bass
+    if(n>=0){const f=82.41*Math.pow(2,n/12)*det,len=r%4==0?step*1.9:step*.9;
+      mtone(f,t,len,'sawtooth',.5,gtr);mtone(f*1.498,t,len,'sawtooth',.4,gtr);mtone(f*2.004,t,len,'square',.2,gtr);
+      mtone(f/2,t,len,'triangle',.28)}
+    // lead guitar joins when it gets bad
+    if(musLvl>.6&&musStep%128>=64){const m=LEAD[s];if(m>=0)mtone(329.6*Math.pow(2,(m-12)/12)*det,t,step*2.5,'sawtooth',.3,gtr)}
     musT+=step;musStep++;
   }
 }

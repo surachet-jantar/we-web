@@ -7,6 +7,7 @@ function nameOf(s){
   return (mode=='client'?CL.names[s]:LOBBY.names[s])||SNAME[s];
 }
 function chatPush(s,m){
+  s=[0,1,2,3].includes(s)?s:0;m=clean(m);if(!m)return;
   CHAT.push({s,n:nameOf(s),m,t:performance.now()});if(CHAT.length>40)CHAT.shift();
   if(typeof chatLobbyRender=='function')chatLobbyRender();
   if(AC)sfx('pickup');
