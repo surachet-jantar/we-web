@@ -28,7 +28,7 @@ function chatLobbyRender(){
   box.innerHTML=CHAT.slice(-30).map(c=>`<div><b style="color:${SCOL[c.s]}">${c.n}</b>: ${c.m}</div>`).join('');box.scrollTop=1e6;
 }
 function openChat(){try{document.exitPointerLock()}catch(e){}chatOn=true;$('chat').hidden=false;$('chat-in').value='';$('chat-in').focus()}
-function closeChat(){chatOn=false;$('chat').hidden=true;$('chat-in').blur();if(G&&$('ui').classList.contains('hidden'))try{$('h').requestPointerLock()}catch(e){}}
+function closeChat(){chatOn=false;$('chat').hidden=true;$('chat-in').blur();if(!TOUCH&&G&&$('ui').classList.contains('hidden'))try{$('h').requestPointerLock()}catch(e){}}
 $('chat-in').onkeydown=e=>{
   e.stopPropagation();
   if(e.key=='Enter'){chatSend($('chat-in').value);closeChat()}else if(e.key=='Escape')closeChat();

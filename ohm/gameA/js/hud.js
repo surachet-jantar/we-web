@@ -35,11 +35,11 @@ function inventoryBar(g,vp){
 function facing(vp){   // what the player is looking at / standing next to, for tooltips
   const near=G.pickups.map(k=>[Math.hypot(k.x-vp.x,k.y-vp.y),k]).filter(([d])=>d<1.5).sort((a,b)=>a[0]-b[0])[0];
   if(near){const k=near[1],it=ITEMS[k.type];
-    if(k.type==PK.WEAPON)return{t:`[E] Take ${WEAP[k.w].n}`+(vp.prim?` (swaps ${WEAP[vp.prim].n})`:''),d:WEAP[k.w].d,c:it.c};
+    if(k.type==PK.WEAPON)return{t:`[${EK}] Take ${WEAP[k.w].n}`+(vp.prim?` (swaps ${WEAP[vp.prim].n})`:''),d:WEAP[k.w].d,c:it.c};
     return{t:it.n+' — walk over it to pick up',d:it.d,c:it.c}}
   for(const d of [.7,1.3]){const x=vp.x+Math.cos(vp.a)*d,y=vp.y+Math.sin(vp.a)*d,c=map[(y|0)*MW+(x|0)];
-    if(c==68)return{t:'[E] Open door',d:'Costs a little power. Closed doors slow the horde — Freddy smashes them.',c:'#fc6'};
-    if(c==100)return{t:'[E] Close door',d:'Closed doors block hordes for a while. Costs a little power.',c:'#fc6'};
+    if(c==68)return{t:`[${EK}] Open door`,d:'Costs a little power. Closed doors slow the horde — Freddy smashes them.',c:'#fc6'};
+    if(c==100)return{t:`[${EK}] Close door`,d:'Closed doors block hordes for a while. Costs a little power.',c:'#fc6'};
     if(c==83)return{t:'EXIT — locked until 6 AM',d:'Survive the night, then bring every survivor inside.',c:'#f66'};
     if(c==115)return{t:'EXIT — open!',d:'Get everyone into the safe room.',c:'#6f6'}}
   return null;
@@ -89,11 +89,11 @@ function drawHud(){
   const dn=me.st==0&&G.players.find(q=>q!==me&&q.st==1&&Math.hypot(q.x-me.x,q.y-me.y)<1.3);
   if(me.st==1)pr='YOU ARE DOWN — wait for rescue ('+Math.ceil(me.hp)+'s)';
   else if(me.pin)pr='PINNED! shoot Foxy, or a teammate must save you';
-  else if(dn){pr='HOLD E TO REVIVE '+dn.name.toUpperCase();g.fillStyle='#000a';g.fillRect(HW/2-30,HH/2+20,60,5);g.fillStyle='#6f6';g.fillRect(HW/2-30,HH/2+20,60*dn.rv/3,5)}
-  else if(me.hl>0){pr='HEALING… hold H';g.fillStyle='#000a';g.fillRect(HW/2-30,HH/2+20,60,5);g.fillStyle='#fff';g.fillRect(HW/2-30,HH/2+20,60*me.hl/4,5)}
+  else if(dn){pr='HOLD '+EK+' TO REVIVE '+dn.name.toUpperCase();g.fillStyle='#000a';g.fillRect(HW/2-30,HH/2+20,60,5);g.fillStyle='#6f6';g.fillRect(HW/2-30,HH/2+20,60*dn.rv/3,5)}
+  else if(me.hl>0){pr='HEALING… keep holding';g.fillStyle='#000a';g.fillRect(HW/2-30,HH/2+20,60,5);g.fillStyle='#fff';g.fillRect(HW/2-30,HH/2+20,60*me.hl/4,5)}
   if(pr){g.fillStyle='#ff8';g.fillText(pr,HW/2-pr.length*2.1,HH/2+16)}
   else if(vp===me&&me.st==0&&!camOn&&!showMap){const f=facing(me);if(f){g.fillStyle='rgba(0,0,0,.55)';g.fillRect(HW/2-95,HH/2+26,190,19);g.fillStyle=f.c;g.fillText(f.t,HW/2-f.t.length*2.1,HH/2+34);g.fillStyle='#bbb';g.font='6px monospace';g.fillText(f.d,HW/2-f.d.length*1.65,HH/2+42);g.font='8px monospace'}}
-  if(G.t<30&&!G.state&&!camOn){const h=['WASD move · mouse look · LMB fire · R reload','RMB shove · Space jump · F flashlight · E use / revive','G throw · H medkit · V pills · C cameras · M map · Tab scores'][((G.t/3)|0)%3];
+  if(G.t<30&&!G.state&&!camOn){const h=(TOUCH?['Left thumb: move · drag right side: look · FIRE button','USE: doors / take items / revive · RELOAD · JUMP · SHOVE','Left buttons: light, throw, medkit, pills · top: map, cam, chat']:['WASD move · mouse look · LMB fire · R reload','RMB shove · Space jump · F flashlight · E use / revive','G throw · H medkit · V pills · C cameras · M map · Tab scores'])[((G.t/3)|0)%3];
     g.fillStyle='rgba(0,0,0,.55)';g.fillRect(HW/2-110,HH-44,220,12);g.fillStyle='#ccc';g.fillText(h,HW/2-h.length*2.1,HH-35)}
   FXS.msgs.forEach((m,i)=>{g.fillStyle=m.c;g.globalAlpha=Math.min(1,m.life);g.fillText(m.t,HW/2-m.t.length*2.1,40+i*10);g.globalAlpha=1});
   if(vp!==me&&!G.state){g.fillStyle='#f55';g.fillText('YOU DIED — spectating '+vp.name,HW/2-60,54)}

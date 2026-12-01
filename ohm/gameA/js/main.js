@@ -12,7 +12,7 @@ function startRound(go,names){   // go = host's 'go' message when joining as a c
 }
 function tick(){
   if(!G)return;
-  inp.fx=(keys.KeyW?1:0)-(keys.KeyS?1:0);inp.fy=(keys.KeyD?1:0)-(keys.KeyA?1:0);
+  inp.fx=Math.max(-1,Math.min(1,(keys.KeyW?1:0)-(keys.KeyS?1:0)+TJ.fx));inp.fy=Math.max(-1,Math.min(1,(keys.KeyD?1:0)-(keys.KeyA?1:0)+TJ.fy));
   inp.a+=((keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0))*2.2*DT;
   inp.p=Math.max(-1.25,Math.min(1.25,inp.p+((keys.ArrowUp?1:0)-(keys.ArrowDown?1:0))*1.6*DT));
   const me=G.players[mySlot];
@@ -53,7 +53,7 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{keys[e.code]=0;if(e.code=='KeyE')inp.hold=0;if(e.code=='KeyH')inp.heal=0});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0;inp.fire=0;inp.hold=0;inp.heal=0});
 addEventListener('contextmenu',e=>{if(G)e.preventDefault()});
-$('h').addEventListener('click',()=>{audioInit();if(AC&&AC.state=='suspended')AC.resume();if(G&&!locked()&&$('ui').classList.contains('hidden'))$('h').requestPointerLock()});
+$('h').addEventListener('click',()=>{audioInit();if(AC&&AC.state=='suspended')AC.resume();if(!TOUCH&&G&&!locked()&&$('ui').classList.contains('hidden'))$('h').requestPointerLock()});
 addEventListener('mousemove',e=>{if(locked()){inp.a+=e.movementX*.0025*SET.sens;inp.p=Math.max(-1.25,Math.min(1.25,inp.p-e.movementY*.0025*SET.sens))}});
 addEventListener('mousedown',e=>{if(!locked())return;if(e.button==0)inp.fire=1;else if(e.button==2)inp.shv=1});
 addEventListener('mouseup',e=>{if(e.button==0)inp.fire=0});

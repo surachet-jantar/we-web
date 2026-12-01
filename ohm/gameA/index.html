@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Five Nights Dead</title>
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 <div id="wrap">
@@ -13,6 +13,25 @@
 </div>
 
 <div id="chat" hidden><input id="chat-in" maxlength="120" placeholder="Message to the team — Enter to send, Esc to cancel"></div>
+
+<div id="tc" hidden>
+  <div id="tj"><i id="tjk"></i></div>
+  <div class="tb sm" data-k="pause" style="right:2vmin;top:1vmin">&#9776;</div>
+  <div class="tb sm" data-k="chat" style="right:13vmin;top:1vmin">CHAT</div>
+  <div class="tb sm" data-k="map" style="right:24vmin;top:1vmin">MAP</div>
+  <div class="tb sm" data-k="cam" style="right:35vmin;top:1vmin">CAM</div>
+  <div class="tb sm" data-k="fl" style="left:2vmin;top:30vmin">LIGHT</div>
+  <div class="tb sm" data-k="nd" style="left:2vmin;top:42vmin">THROW</div>
+  <div class="tb sm" data-k="heal" style="left:2vmin;top:54vmin">MED<br>HOLD</div>
+  <div class="tb sm" data-k="pill" style="left:2vmin;top:66vmin">PILLS</div>
+  <div class="tb" data-k="fire" style="right:3vmin;bottom:6vmin;width:22vmin;height:22vmin;background:#a22a">FIRE</div>
+  <div class="tb" data-k="jump" style="right:27vmin;bottom:4vmin">JUMP</div>
+  <div class="tb" data-k="rl" style="right:3vmin;bottom:31vmin">RELOAD</div>
+  <div class="tb" data-k="use" style="right:18vmin;bottom:28vmin">USE</div>
+  <div class="tb" data-k="shv" style="right:34vmin;bottom:20vmin">SHOVE</div>
+  <div class="tb sm" data-k="sw" style="right:3vmin;bottom:47vmin">SWAP<br>GUN</div>
+  <div id="rot">Rotate your phone to landscape</div>
+</div>
 
 <div id="ui">
   <!-- MAIN MENU -->
@@ -96,24 +115,25 @@
   </section>
 </div>
 
-<script src="vendor/three.min.js?v=2"></script>
-<script src="vendor/peerjs.min.js?v=2"></script>
-<script src="js/config.js?v=2"></script>
-<script src="js/levels.js?v=2"></script>
-<script src="js/world.js?v=2"></script>
-<script src="js/game.js?v=2"></script>
-<script src="js/player.js?v=2"></script>
-<script src="js/enemy.js?v=2"></script>
-<script src="js/sim.js?v=2"></script>
-<script src="js/art.js?v=2"></script>
-<script src="js/audio.js?v=2"></script>
-<script src="js/render3d.js?v=2"></script>
-<script src="js/fx.js?v=2"></script>
-<script src="js/minimap.js?v=2"></script>
-<script src="js/hud.js?v=2"></script>
-<script src="js/net.js?v=2"></script>
-<script src="js/chat.js?v=2"></script>
-<script src="js/main.js?v=2"></script>
-<script src="js/ui.js?v=2"></script>
+<script src="vendor/three.min.js?v=3"></script>
+<script src="vendor/peerjs.min.js?v=3"></script>
+<script src="js/config.js?v=3"></script>
+<script src="js/levels.js?v=3"></script>
+<script src="js/world.js?v=3"></script>
+<script src="js/game.js?v=3"></script>
+<script src="js/player.js?v=3"></script>
+<script src="js/enemy.js?v=3"></script>
+<script src="js/sim.js?v=3"></script>
+<script src="js/art.js?v=3"></script>
+<script src="js/audio.js?v=3"></script>
+<script src="js/render3d.js?v=3"></script>
+<script src="js/fx.js?v=3"></script>
+<script src="js/minimap.js?v=3"></script>
+<script src="js/hud.js?v=3"></script>
+<script src="js/net.js?v=3"></script>
+<script src="js/chat.js?v=3"></script>
+<script src="js/touch.js?v=3"></script>
+<script src="js/main.js?v=3"></script>
+<script src="js/ui.js?v=3"></script>
 </body>
 </html>

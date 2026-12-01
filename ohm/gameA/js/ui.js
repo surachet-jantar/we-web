@@ -5,7 +5,7 @@ let cur='main',back='main',lobbyKind='solo';   // lobbyKind: solo | host | clien
 function showScr(id){$('ui').classList.remove('hidden');for(const s of SCREENS)$('s-'+s).hidden=s!=id;cur=id}
 const hideUI=()=>$('ui').classList.add('hidden');
 const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
-const lockMouse=()=>{audioInit();if(AC&&AC.state=='suspended')AC.resume();try{$('h').requestPointerLock()}catch(e){}};
+const lockMouse=()=>{audioInit();if(AC&&AC.state=='suspended')AC.resume();if(TOUCH)goFull();else try{$('h').requestPointerLock()}catch(e){}};
 function previewLevel(id){if(G)return;loadLevel(id);makeMap();buildLevel();menuT=0}
 
 // ----- main menu -----

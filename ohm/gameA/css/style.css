@@ -57,3 +57,25 @@ kbd{background:#222;border:1px solid #666;border-radius:3px;padding:1px 6px;font
 #chat{position:absolute;left:50%;bottom:14%;transform:translateX(-50%);width:min(520px,90vw);z-index:5}
 #chat input,#l-chat-in{width:100%;background:rgba(0,0,0,.8);border:1px solid #6a6;color:#fff;padding:8px}
 .chatlog{height:90px;overflow:auto;background:#000a;border:1px solid #222;padding:4px 6px;font-size:12px;margin:4px 0}
+
+/* ---- touch + small screens ---- */
+body.touch{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#wrap canvas{touch-action:none}
+body.touch #ui{touch-action:pan-y}
+#ui{z-index:10}#chat{z-index:20}
+#tc{position:fixed;inset:0;z-index:5;touch-action:none}
+.tb{position:absolute;width:14vmin;height:14vmin;border-radius:50%;background:#000a;border:2px solid #fff6;color:#fff;font:700 clamp(9px,2.6vmin,14px)/1.1 sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;opacity:.7}
+.tb.sm{width:10vmin;height:10vmin;font-size:clamp(8px,2.2vmin,12px)}
+.tb.on{background:#c33c;opacity:1;transform:scale(.94)}
+#tj{position:fixed;display:none;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;border:2px solid #fff6;background:#fff1;pointer-events:none}
+#tjk{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:#fff6}
+#rot{display:none;position:absolute;inset:0;background:#000d;color:#fff;align-items:center;justify-content:center;font:700 20px sans-serif;text-align:center;padding:20px}
+@media(orientation:portrait){body.touch #tc .tb,body.touch #tj{display:none}body.touch #rot{display:flex}}
+body.touch #chat{top:6%;bottom:auto}
+@media(max-width:700px),(max-height:520px){
+  h1{letter-spacing:2px}h2{font-size:22px}.col{margin:8px 0;gap:6px}
+  button{padding:8px 14px}button.big{padding:8px;font-size:15px}
+  .code{font-size:28px;letter-spacing:5px}.guide .grid{grid-template-columns:1fr}.opts label{flex-wrap:wrap}
+  .tag,.foot{display:none}
+}
+@media(max-height:520px){.lobby{grid-template-columns:1fr}.maps{grid-template-columns:repeat(4,1fr)}.card .t{display:none}}
