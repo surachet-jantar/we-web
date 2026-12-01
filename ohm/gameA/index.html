@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five Nights Dead</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="g" width="480" height="300"></canvas>   <!-- WebGL 3D view -->
+  <canvas id="h" width="640" height="400"></canvas>   <!-- HUD / minimap overlay -->
+</div>
+<div id="ui">
+  <h1>FIVE NIGHTS DEAD</h1>
+  <div id="m">
+    <button id="solo">SOLO (you + 3 bots)</button>
+    <button id="host">HOST CO-OP (WebRTC)</button>
+    <button id="join">JOIN CO-OP (WebRTC)</button>
+    <p>Difficulty <select id="diff"><option value="0">Easy</option><option value="1" selected>Normal</option><option value="2">Hard</option></select>
+       &nbsp; Mouse <input id="sens" type="range" min=".4" max="2.5" step=".1" value="1">
+       &nbsp; Volume <input id="vol" type="range" min="0" max="1" step=".05" value=".6"></p>
+    <p>Survive 12 AM → 6 AM, then get every survivor into the EXIT room (top-right, behind the stage).
+    Hordes, Foxy (hunter, pins you), Chica (boomer, bile calls a horde) and Freddy (tank) hunt you.
+    Flashlight, cameras and doors drain power; batteries refill it; at 0% the lights die. Down survivors can be revived.</p>
+    <p>WASD move · Mouse look · LMB fire · RMB shove · Space jump · R reload · 1/2/3 or wheel weapon · F flashlight · E door / hold to revive ·
+    G pipe bomb · C security cameras · M map · Tab scores · P FPS cap · Enter restart</p>
+  </div>
+  <div id="hp" hidden>
+    <p>Up to 3 friends. For each: create invite → send to friend → paste their answer → Connect. Empty slots stay bots.</p>
+    <div id="slots"></div>
+    <button id="go">START GAME</button>
+  </div>
+  <div id="j" hidden>
+    <p>Paste the host's invite, make an answer, send it back to the host, then wait for the host to start.</p>
+    <textarea id="inv" placeholder="paste host invite"></textarea><br>
+    <button id="mk">Make answer</button><br>
+    <textarea id="ans" readonly placeholder="answer → send to host"></textarea><br>
+    <span id="jt"></span>
+  </div>
+</div>
+<script src="vendor/three.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/world.js"></script>
+<script src="js/game.js"></script>
+<script src="js/player.js"></script>
+<script src="js/enemy.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/art.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/render3d.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/minimap.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/net.js"></script>
+<script src="js/main.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

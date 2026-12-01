@@ -1,0 +1,12 @@
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font:13px monospace;color:#cfc}
+#wrap{position:absolute;inset:0;margin:auto;width:min(100vw,160vh);aspect-ratio:8/5}
+#wrap canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+#ui{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,.85);text-align:center;overflow:auto}
+h1{color:#c00;letter-spacing:4px;text-shadow:0 0 12px #f00;margin:6px}
+button{background:#300;color:#fcc;border:1px solid #c00;padding:8px 14px;margin:4px;font:inherit;cursor:pointer}
+button:hover{background:#600}
+textarea{width:260px;height:44px;background:#111;color:#8f8;font-size:10px}
+select,input[type=range]{vertical-align:middle;background:#111;color:#8f8;border:1px solid #400}
+.s{margin:6px;padding:6px;border:1px solid #400}
+p{max-width:600px;color:#999}
+[hidden]{display:none!important}
