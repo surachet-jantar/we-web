@@ -1,6 +1,12 @@
 'use strict';
 // ---------- co-op: PeerJS (WebRTC) with a 6-digit lobby code. Host runs the game; up to 3 friends join with the SAME code. ----------
 // The free PeerJS cloud broker only introduces peers; game data then flows peer-to-peer.
+// STUN finds each player's public address; TURN (relay) is what lets players on strict NATs / mobile data connect.
+// ponytail: public TURN servers come and go (none answered in my last test) — put your own credentials here if cross-network play fails.
+const ICE={config:{iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun.cloudflare.com:3478']},
+  {urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'},
+  {urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turns:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}],
+  iceCandidatePoolSize:4}};
 let peer=null;
 const LOBBY={code:'',names:['','','',''],err:''};     // host-side lobby
 let CL={names:['','','',''],on:[1,0,0,0],lv:0,diff:1};   // client-side copy of the host's lobby
@@ -14,7 +20,7 @@ function closeNet(){
 // ----- host -----
 function hostCreate(onCode,onErr){
   closeNet();
-  const code=String(100000+Math.floor(Math.random()*900000)),pr=new Peer('fnd'+code);peer=pr;
+  const code=String(100000+Math.floor(Math.random()*900000)),pr=new Peer('fnd'+code,ICE);peer=pr;
   pr.on('open',()=>{LOBBY.code=code;LOBBY.names[0]=SET.name;onCode(code)});
   pr.on('error',e=>{if(e.type=='unavailable-id'){try{pr.destroy()}catch(x){}hostCreate(onCode,onErr)}else onErr('Network error ('+e.type+'). Check your connection.')});
   pr.on('connection',onGuest);
@@ -44,9 +50,9 @@ function sendGo(){
 // ----- client -----
 function joinCode(code,onStatus){
   closeNet();
-  const pr=new Peer();peer=pr;let done=false;
+  const pr=new Peer(undefined,ICE);peer=pr;let done=false;
   const fail=m=>{if(!done){done=true;onStatus(m,true)}};
-  const timer=setTimeout(()=>fail('No lobby answered. Check the code and try again.'),15000);
+  const timer=setTimeout(()=>fail('Could not connect. Check the code — if it is right, your networks may block direct connections (try the same Wi-Fi).'),15000);
   pr.on('open',()=>{
     onStatus('Connecting…');
     const c=pr.connect('fnd'+code,{reliable:true,serialization:'json'});netUp=c;
@@ -70,7 +76,7 @@ function clientGo(m){mode='client';mySlot=m.slot;SET.diff=m.diff;startRound(m)}
 // player row: 0 x 1 y 2 a 3 hp 4 w 5 fa 6 fl 7 human 8 rl 9 cam 10-15 mags 16-19 reserves(1-4) 20 wk 21 z 22 st 23 rv 24 kills 25 throwable 26 medkit 27 pills 28 heal 29 pin 30 primary
 function snap(){
   return{t:'s',T:rnd(G.t),P:rnd(G.power),S:G.state,D:G.dark?1:0,O:G.open,
-    p:G.players.map(p=>[rnd(p.x),rnd(p.y),rnd(p.a),Math.ceil(p.hp),p.w,rnd(Math.min(p.fa,9)),p.fl,p.human?1:0,rnd(Math.max(0,p.rl)),p.cam,...p.mag,p.res[1],p.res[2],p.res[3],p.res[4],rnd(p.wk),rnd(p.z),p.st,rnd(p.rv),p.k,p.th,p.med,p.pill,rnd(p.hl),p.pin,p.prim]),
+    p:G.players.map(p=>[rnd(p.x),rnd(p.y),rnd(p.a),Math.ceil(p.hp),p.w,rnd(Math.min(p.fa,9)),p.fl,p.human?1:0,rnd(Math.max(0,p.rl)),p.cam,...p.mag,p.res[1],p.res[2],p.res[3],p.res[4],rnd(p.wk),rnd(p.z),p.st,rnd(p.rv),p.k,p.th,p.med,p.pill,rnd(p.hl),p.pin,p.prim,rnd(p.bile)]),
     e:G.enemies.map(e=>[e.id,e.type,rnd(e.x),rnd(e.y),Math.ceil(e.hp),e.st,rnd(e.stT)]),
     k:G.pickups.map(k=>[k.id,k.type,rnd(k.x),rnd(k.y),k.w||0]),
     b:G.bombs.map(b=>[rnd(b.x),rnd(b.y),b.k]),f:G.fires.map(f=>[rnd(f.x),rnd(f.y)]),
@@ -79,7 +85,7 @@ function snap(){
 function applySnap(m){
   G.t=m.T;G.power=m.P;G.state=m.S;G.dark=!!m.D;G.open=m.O;
   m.p.forEach((a,i)=>{const p=G.players[i];p.sx=a[0];p.sy=a[1];p.hp=a[3];p.w=a[4];p.fa=a[5];p.fl=a[6];p.human=!!a[7];p.rl=a[8];p.cam=a[9];
-    p.mag=a.slice(10,16);p.res=[0,a[16],a[17],a[18],a[19],0];p.st=a[22];p.rv=a[23];p.k=a[24];p.th=a[25];p.med=a[26];p.pill=a[27];p.hl=a[28];p.pin=a[29];p.prim=a[30];
+    p.mag=a.slice(10,16);p.res=[0,a[16],a[17],a[18],a[19],0];p.st=a[22];p.rv=a[23];p.k=a[24];p.th=a[25];p.med=a[26];p.pill=a[27];p.hl=a[28];p.pin=a[29];p.prim=a[30];p.bile=a[31];
     if(i!=mySlot){p.a=a[2];p.wk=a[20];p.z=a[21]}});
   const old=new Map(G.enemies.map(e=>[e.id,e]));
   G.enemies=m.e.map(a=>{let e=old.get(a[0]);if(!e)e={id:a[0],x:a[2],y:a[3]};

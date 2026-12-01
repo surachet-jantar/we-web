@@ -21,6 +21,7 @@ function spawnOne(t){
 }
 function enemies(dt){
   const g=G,tick=g.tick,ps=g.players.filter(p=>p.st<2),bomb=g.bombs.find(b=>b.k==0);
+  for(const p of g.players)if(p.bile>0)p.bile-=dt;
   for(const e of g.enemies){
     e.stT+=dt;if(e.st==2)continue;
     e.cd-=dt;e.pc-=dt;
@@ -35,13 +36,14 @@ function enemies(dt){
     td=Math.hypot(tp.x-e.x,tp.y-e.y);
     let st=0;
     if(e.pv>0){e.pv-=dt;move(e,e.dx*10*dt,e.dy*10*dt,T.r);
-      if(td<.9&&e.cd<=0){if(tp.st==0&&!tp.pin){tp.pin=e.id;e.pn=tp.id+1}else hurtPlayer(tp,15);e.cd=1;e.pv=0}}
+      if(td<1.2&&e.cd<=0){if(tp.st==0&&!tp.pin){tp.pin=e.id;e.pn=tp.id+1}else hurtPlayer(tp,15);e.cd=1;e.pv=0}}
     else if(td<T.rng){st=1;if(e.cd<=0){hurtPlayer(tp,T.dmg);e.cd=T.rate}}
     else{
       let cx=tp.x,cy=tp.y,cd=td,f=g.fields[tp.id];
       if(bomb&&td>1.6){cx=bomb.x;cy=bomb.y;cd=Math.hypot(cx-e.x,cy-e.y);f=bomb.f}   // pipe bomb draws the horde
       if((tick+e.id)%8==0)e.los=cd<12&&los(e.x,e.y,cx,cy);
-      if(e.type==1&&!bomb&&e.pc<=0&&e.los&&td<6&&td>2&&tp.st==0){e.pv=.35;e.pc=4;e.dx=(tp.x-e.x)/td;e.dy=(tp.y-e.y)/td}
+      if(e.type==2&&e.pc<=0&&e.los&&td<4&&tp.st==0){e.pc=12;tp.bile=6;horde(6)}   // boomer vomit: bile on the survivor + a horde comes
+      if(e.type==1&&!bomb&&e.pc<=0&&e.los&&td<6&&td>2&&tp.st==0){e.pv=Math.min(.6,td/10+.2);e.pc=4;e.dx=(tp.x-e.x)/td;e.dy=(tp.y-e.y)/td}
       else if(cd>.5){
         let ux,uy;
         if(e.los&&cd<12||!(f&&flow(e,f))){ux=(cx-e.x)/cd;uy=(cy-e.y)/cd;

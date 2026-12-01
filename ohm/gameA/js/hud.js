@@ -57,6 +57,7 @@ function drawHud(){
   else drawGun(g,vp);
   if(FXS.hurtF>0){g.fillStyle=`rgba(200,0,0,${Math.min(.5,FXS.hurtF)})`;g.fillRect(0,0,HW,HH)}
   if(vp.st==0&&vp.hp<35){const al=.15+.1*Math.sin(performance.now()/180);g.fillStyle=`rgba(160,0,0,${al})`;g.fillRect(0,0,HW,12);g.fillRect(0,HH-12,HW,12);g.fillRect(0,0,12,HH);g.fillRect(HW-12,0,12,HH)}
+  if(vp.bile>0){g.fillStyle=`rgba(90,140,20,${Math.min(.4,vp.bile*.15)})`;g.fillRect(0,0,HW,HH)}
   if(vp.st==1){g.fillStyle='rgba(120,0,0,.35)';g.fillRect(0,0,HW,HH)}
   if(vp.fa<.05&&!WEAP[vp.w].melee){g.fillStyle='rgba(255,220,120,.1)';g.fillRect(0,0,HW,HH)}
   if(!camOn&&vp.st==0&&!WEAP[vp.w].melee){const sp=2+WEAP[vp.w].spr*20;g.fillStyle='#fff';
@@ -101,6 +102,12 @@ function drawHud(){
     const y=HH-48-(a.length-1-i)*8;g.globalAlpha=Math.min(1,(9000-(now-c.t))/1500);g.fillStyle='rgba(0,0,0,.5)';g.fillRect(3,y-7,150,8);
     g.fillStyle=SCOL[c.s];g.fillText(c.n.slice(0,10)+':',4,y);g.fillStyle='#fff';g.fillText(c.m.slice(0,28),4+(c.n.slice(0,10).length+1)*4.4,y);g.globalAlpha=1});
   if(keys.Tab||G.state)scoreboard(g);
+  const sc=FXS.scare;if(sc){   // JUMPSCARE: huge animatronic face, shaking, strobing
+    const t=sc.t,spr=ART.spr[sc.type].atk[(t*16|0)%2],k=Math.min(1,t/.1)*(1+t*.4),sh=spr.height*.55,h=HH*1.3*k,w=h*spr.width/sh;
+    g.fillStyle=`rgba(0,0,0,${Math.min(.95,t*9)})`;g.fillRect(0,0,HW,HH);g.imageSmoothingEnabled=false;
+    g.drawImage(spr,0,0,spr.width,sh,HW/2-w/2+(Math.random()-.5)*10,HH/2-h/2+(Math.random()-.5)*10,w,h);
+    if((t*30|0)%3==0){g.fillStyle='rgba(255,255,255,.3)';g.fillRect(0,0,HW,HH)}
+    g.fillStyle='rgba(160,0,0,.22)';g.fillRect(0,0,HW,HH)}
   if(G.state){g.fillStyle='rgba(0,0,0,.6)';g.fillRect(0,HH/2-62,HW,26);g.fillStyle=G.state==1?'#6f6':'#f44';g.font='16px monospace';
     const t=G.state==1?'YOU SURVIVED THE NIGHT':G.state==2?'GAME OVER':'DISCONNECTED';g.fillText(t,HW/2-t.length*4.8,HH/2-44);
     g.font='8px monospace';g.fillStyle='#ccc';g.fillText(G.state==3||mode=='client'?'Esc = menu':'Enter = restart · Esc = menu',HW/2-45,HH/2-33)}

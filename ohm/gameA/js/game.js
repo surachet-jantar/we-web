@@ -2,7 +2,7 @@
 // ---------- round setup + damage rules ----------
 // st: 0 standing, 1 downed (bleeding, revivable), 2 dead
 function newPlayer(i,x,y){
-  return{id:i,name:SNAME[i],x,y,px:x,py:y,a:-.8,z:0,vz:0,hp:100,st:0,dn:0,rv:0,rvT:0,pin:0,k:0,
+  return{id:i,name:SNAME[i],x,y,px:x,py:y,a:-.8,z:0,vz:0,hp:100,st:0,dn:0,rv:0,rvT:0,pin:0,bile:0,k:0,
     prim:1,th:-1,med:0,pill:0,hl:0,                       // inventory: primary weapon id, throwable (-1 none, 0 pipe, 1 molotov), medkit, pills, heal progress
     w:1,mag:[15,40,8,30,5,0],res:[0,120,24,150,30,0],     // per weapon id
     fireT:0,shvT:0,rl:0,fa:9,fl:0,cam:0,human:false,wk:0,in:newIn()};
@@ -29,7 +29,7 @@ function hurtPlayer(p,d){
   if(p.st==2)return;
   p.hp-=d*DIFF[G.diff].dmg;G.dir.stress+=d*.6;p.hl=0;
   if(p.hp>0)return;
-  p.pin=0;
+  p.pin=0;p.bile=0;
   if(p.st==0&&p.dn<2){p.st=1;p.dn++;p.hp=30;p.rv=0}else{p.st=2;p.hp=0}
 }
 function hurtEnemy(e,d,by){e.hp-=d;if(e.hp<=0&&e.st!=2)killEnemy(e,by)}

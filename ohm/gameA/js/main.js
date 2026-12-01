@@ -29,7 +29,7 @@ function frame(now){
     while(acc>=DT){tick();acc-=DT}
   else acc=0;
   ALPHA=acc/DT;
-  if(G)fxUpdate(dt);
+  if(G)fxUpdate(dt);else music(dt,0,false,true);
   render3d(dt);drawHud();
   fc++;if(now-ft>=500){fps=Math.round(fc*1000/(now-ft));fc=0;ft=now}
 }

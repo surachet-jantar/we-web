@@ -42,7 +42,7 @@ const SNAME=['Mike','Jess','Dave','Lily'];
 
 // ---------- shared mutable state ----------
 let G=null,LV=null,mode='menu',mySlot=0,cap=0,fps=0,ALPHA=0;
-const SET={sens:1,vol:.6,diff:1,hd:true,fov:78,bright:1,lv:0,name:'Survivor',fps:true};
+const SET={sens:1,vol:.6,diff:1,hd:true,fov:78,bright:1,lv:0,name:'Survivor',fps:true,music:.5,scare:true};
 try{Object.assign(SET,JSON.parse(localStorage.getItem('fnd')||'{}'))}catch(e){}
 const saveSet=()=>{try{localStorage.setItem('fnd',JSON.stringify(SET))}catch(e){}};
 const keys={};

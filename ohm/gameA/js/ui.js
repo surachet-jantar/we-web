@@ -82,13 +82,15 @@ function uiKicked(why){   // lost the lobby / game started without us
 // ----- options -----
 function optsLoad(){
   $('o-hd').value=SET.hd?'1':'0';$('o-fov').value=SET.fov;$('o-fov-v').textContent=SET.fov+'°';$('o-bright').value=SET.bright;
-  $('o-sens').value=SET.sens;$('o-vol').value=SET.vol;$('o-fps').checked=SET.fps;$('o-name').value=SET.name;
+  $('o-sens').value=SET.sens;$('o-vol').value=SET.vol;$('o-fps').checked=SET.fps;$('o-music').value=SET.music;$('o-scare').checked=SET.scare;$('o-name').value=SET.name;
 }
 $('o-hd').onchange=e=>{SET.hd=e.target.value=='1';saveSet();resize()};
 $('o-fov').oninput=e=>{SET.fov=+e.target.value;$('o-fov-v').textContent=SET.fov+'°';saveSet();resize()};
 $('o-bright').oninput=e=>{SET.bright=+e.target.value;saveSet()};
 $('o-sens').oninput=e=>{SET.sens=+e.target.value;saveSet()};
 $('o-vol').oninput=e=>{setVolume(+e.target.value);saveSet()};
+$('o-music').oninput=e=>{setMusic(+e.target.value);saveSet()};
+$('o-scare').onchange=e=>{SET.scare=e.target.checked;saveSet()};
 $('o-fps').onchange=e=>{SET.fps=e.target.checked;saveSet()};
 $('o-name').oninput=e=>{SET.name=e.target.value.replace(/[<>&]/g,'').slice(0,12)||'Survivor';saveSet()};
 $('b-oback').onclick=()=>showScr(back);
