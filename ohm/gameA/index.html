@@ -8,39 +8,98 @@
 </head>
 <body>
 <div id="wrap">
-  <canvas id="g" width="480" height="300"></canvas>   <!-- WebGL 3D view -->
+  <canvas id="g" width="480" height="300"></canvas>   <!-- WebGL 3D view (HD: native resolution, retro: 480x300) -->
   <canvas id="h" width="640" height="400"></canvas>   <!-- HUD / minimap overlay -->
 </div>
+
+<div id="chat" hidden><input id="chat-in" maxlength="120" placeholder="Message to the team — Enter to send, Esc to cancel"></div>
+
 <div id="ui">
-  <h1>FIVE NIGHTS DEAD</h1>
-  <div id="m">
-    <button id="solo">SOLO (you + 3 bots)</button>
-    <button id="host">HOST CO-OP (WebRTC)</button>
-    <button id="join">JOIN CO-OP (WebRTC)</button>
-    <p>Difficulty <select id="diff"><option value="0">Easy</option><option value="1" selected>Normal</option><option value="2">Hard</option></select>
-       &nbsp; Mouse <input id="sens" type="range" min=".4" max="2.5" step=".1" value="1">
-       &nbsp; Volume <input id="vol" type="range" min="0" max="1" step=".05" value=".6"></p>
-    <p>Survive 12 AM → 6 AM, then get every survivor into the EXIT room (top-right, behind the stage).
-    Hordes, Foxy (hunter, pins you), Chica (boomer, bile calls a horde) and Freddy (tank) hunt you.
-    Flashlight, cameras and doors drain power; batteries refill it; at 0% the lights die. Down survivors can be revived.</p>
-    <p>WASD move · Mouse look · LMB fire · RMB shove · Space jump · R reload · 1/2/3 or wheel weapon · F flashlight · E door / hold to revive ·
-    G pipe bomb · C security cameras · M map · Tab scores · P FPS cap · Enter restart</p>
-  </div>
-  <div id="hp" hidden>
-    <p>Up to 3 friends. For each: create invite → send to friend → paste their answer → Connect. Empty slots stay bots.</p>
-    <div id="slots"></div>
-    <button id="go">START GAME</button>
-  </div>
-  <div id="j" hidden>
-    <p>Paste the host's invite, make an answer, send it back to the host, then wait for the host to start.</p>
-    <textarea id="inv" placeholder="paste host invite"></textarea><br>
-    <button id="mk">Make answer</button><br>
-    <textarea id="ans" readonly placeholder="answer → send to host"></textarea><br>
-    <span id="jt"></span>
-  </div>
+  <!-- MAIN MENU -->
+  <section id="s-main" class="scr">
+    <h1>FIVE NIGHTS <span>DEAD</span></h1>
+    <p class="tag">Survive the night shift. Together.</p>
+    <div class="col">
+      <button id="b-solo" class="big">PLAY SOLO <small>you + 3 bot survivors</small></button>
+      <button id="b-host" class="big">CO-OP: CREATE LOBBY <small>get a 6-digit code to share</small></button>
+      <button id="b-join" class="big">CO-OP: JOIN WITH CODE <small>enter your friend's 6 digits</small></button>
+      <button id="b-guide">HOW TO PLAY</button>
+      <button id="b-opts">OPTIONS</button>
+    </div>
+    <p class="foot">FNAF atmosphere · Left 4 Dead gameplay · Doom-style sprites</p>
+  </section>
+
+  <!-- LOBBY (solo setup, host lobby and client lobby) -->
+  <section id="s-lobby" class="scr" hidden>
+    <h2 id="l-title">CAMPAIGN</h2>
+    <div class="lobby">
+      <div class="maps" id="l-maps"></div>
+      <div class="side">
+        <div id="l-info" class="panel"></div>
+        <div class="panel" id="l-diff-p"><b>Difficulty</b> <span id="l-diff"></span></div>
+        <div class="panel" id="l-code-p" hidden>
+          <b>Lobby code — share this with up to 3 friends</b>
+          <div id="l-code" class="code">······</div>
+          <button id="b-copy">COPY CODE</button>
+          <div id="l-slots-left" class="dim"></div>
+        </div>
+        <div class="panel"><b>Survivors</b><div id="l-slots"></div>
+          <label class="dim">Your name <input id="l-name" maxlength="12"></label></div>
+        <div class="panel"><b>Chat</b><div id="l-chat" class="chatlog"></div><input id="l-chat-in" maxlength="120" placeholder="Type a message, Enter to send"></div>
+        <div id="l-msg" class="dim"></div>
+      </div>
+    </div>
+    <div class="row"><button id="b-lback">◀ BACK</button><button id="b-start" class="go">START GAME ▶</button></div>
+  </section>
+
+  <!-- JOIN -->
+  <section id="s-join" class="scr" hidden>
+    <h2>JOIN A LOBBY</h2>
+    <p>Ask the host for their 6-digit code.</p>
+    <input id="j-code" class="code" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="off">
+    <div id="j-msg" class="dim"></div>
+    <div class="row"><button id="b-jback">◀ BACK</button><button id="b-jgo" class="go">JOIN ▶</button></div>
+  </section>
+
+  <!-- OPTIONS -->
+  <section id="s-opts" class="scr" hidden>
+    <h2>OPTIONS</h2>
+    <div class="panel opts">
+      <label>Graphics <select id="o-hd"><option value="1">HD (sharp, native resolution)</option><option value="0">Retro (480×300 pixels)</option></select></label>
+      <label>Field of view <input id="o-fov" type="range" min="60" max="105" step="1"><span id="o-fov-v"></span></label>
+      <label>Brightness <input id="o-bright" type="range" min=".6" max="1.8" step=".05"></label>
+      <label>Mouse sensitivity <input id="o-sens" type="range" min=".3" max="3" step=".05"></label>
+      <label>Volume <input id="o-vol" type="range" min="0" max="1" step=".05"></label>
+      <label>Show FPS <input id="o-fps" type="checkbox"></label>
+      <label>Your name <input id="o-name" maxlength="12"></label>
+    </div>
+    <div class="row"><button id="b-oback">◀ BACK</button></div>
+  </section>
+
+  <!-- GUIDE -->
+  <section id="s-guide" class="scr wide" hidden>
+    <h2>HOW TO PLAY</h2>
+    <div id="guide" class="guide"></div>
+    <div class="row"><button id="b-gback">◀ BACK</button></div>
+  </section>
+
+  <!-- PAUSE -->
+  <section id="s-pause" class="scr" hidden>
+    <h2>PAUSED</h2>
+    <p id="p-note" class="dim"></p>
+    <div class="col">
+      <button id="b-resume" class="big">RESUME</button>
+      <button id="b-popts">OPTIONS</button>
+      <button id="b-pguide">HOW TO PLAY</button>
+      <button id="b-leave">LEAVE TO MAIN MENU</button>
+    </div>
+  </section>
 </div>
+
 <script src="vendor/three.min.js"></script>
+<script src="vendor/peerjs.min.js"></script>
 <script src="js/config.js"></script>
+<script src="js/levels.js"></script>
 <script src="js/world.js"></script>
 <script src="js/game.js"></script>
 <script src="js/player.js"></script>
@@ -53,6 +112,7 @@
 <script src="js/minimap.js"></script>
 <script src="js/hud.js"></script>
 <script src="js/net.js"></script>
+<script src="js/chat.js"></script>
 <script src="js/main.js"></script>
 <script src="js/ui.js"></script>
 </body>

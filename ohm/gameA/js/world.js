@@ -10,7 +10,7 @@ function ray(x,y,dx,dy){
   if(dx<0){sx=-1;sdx=(x-mx)*ddx}else{sx=1;sdx=(mx+1-x)*ddx}
   if(dy<0){sy=-1;sdy=(y-my)*ddy}else{sy=1;sdy=(my+1-y)*ddy}
   let side=0;
-  for(let i=0;i<64;i++){
+  for(let i=0;i<80;i++){
     if(sdx<sdy){sdx+=ddx;mx+=sx;side=0}else{sdy+=ddy;my+=sy;side=1}
     if(mx<0||my<0||mx>=MW||my>=MH)break;
     if(SOLR[map[my*MW+mx]])break;
@@ -44,3 +44,8 @@ function flow(e,f){
 }
 const angDiff=(a,b)=>((b-a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
 const inRoom=p=>map[(p.y|0)*MW+(p.x|0)]==82;
+// parse the current level into a fresh map array; records doors and the exit
+function makeMap(){
+  map=new Uint8Array(MW*MH);DOORS=[];doorHp={};SAFE=-1;
+  LV.src.forEach((r,y)=>{for(let x=0;x<MW;x++){const c=r.charCodeAt(x),k=y*MW+x;map[k]=c;if(c==68){DOORS.push(k);doorHp[k]=60}if(c==83){DOORS.push(k);SAFE=k}}});
+}
